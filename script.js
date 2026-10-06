@@ -2,6 +2,11 @@
 // Leaflet + MapLibre (OpenFreeMap base map) + Overpass API. No API key needed.
 // Your location stays in the browser; it is never stored or sent to our servers.
 
+window.addEventListener('error', e => {
+    const el = document.getElementById('location-status');
+    if (el) { el.textContent = 'Script error: ' + e.message + ' (press F12 and check Console)'; el.className = 'err'; }
+});
+
 const map = L.map('map').setView([35.6762, 139.6503], 12);
 
 // Base map: OpenFreeMap (free, no key). Does not use tile.openstreetmap.org.
@@ -41,7 +46,8 @@ const listed = [
 let places = [...listed], me = null, filter = 'all', query = '', radiusKm = 5;
 let userMarker = null, accuracyCircle = null, watchId = null, centered = false;
 const cache = new Map();
-const cluster = L.markerClusterGroup({ chunkedLoading: true }).addTo(map);
+const cluster = (L.markerClusterGroup ? L.markerClusterGroup({ chunkedLoading: true }) : L.layerGroup()).addTo(map);
+if (!L.markerClusterGroup) console.warn('markercluster failed to load; markers will not be clustered.');
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -62,8 +68,10 @@ const fmt = m => m < 1000 ? `${Math.round(m / 10) * 10} m` : `${(m / 1000).toFix
 // ---------- Live location ----------
 function startTracking() {
     if (!('geolocation' in navigator)) return setStatus('This browser does not support location.', true);
+    if (!window.isSecureContext) return setStatus('Location only works on https:// or http://localhost. Do not open index.html by double-clicking; run a local server (see instructions).', true);
+    setStatus('Finding your location... (allow the permission prompt)');
+    navigator.geolocation.getCurrentPosition(onPos, onGeoError, { enableHighAccuracy: true, timeout: 20000 });
     if (watchId !== null) return;
-    setStatus('Finding your location...');
     watchId = navigator.geolocation.watchPosition(onPos, onGeoError,
         { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 });
 }
@@ -166,11 +174,12 @@ function visible() {
 }
 function render() {
     cluster.clearLayers();
-    cluster.addLayers(visible().map(p => {
+    const markers = visible().map(p => {
         const m = L.marker([p.lat, p.lng], { icon: pinIcon(p.cat), title: p.name });
         m.on('click', () => showSheet(p));
         return m;
-    }));
+    });
+    if (cluster.addLayers) cluster.addLayers(markers); else markers.forEach(m => cluster.addLayer(m));
 }
 
 // ---------- Detail card ----------
