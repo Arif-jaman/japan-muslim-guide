@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shin-Okubo Halal Restaurants – Halal Finds in Japan</title>
+  <link rel="stylesheet" href="okubo.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>Shin-Okubo Halal Restaurants</h1>
+    <p>Tap a card to open the restaurant's website or Google Maps location.</p>
+    <p class="note">Shin-Okubo has many more halal places than this list. Halal status comes from public listings and may have changed. Please confirm with the restaurant.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search restaurant name, food type or status" aria-label="Search restaurants">
+    <div class="chip-row" id="statusFilters" aria-label="Halal status"></div>
+    <div class="chip-row" id="foodFilters" aria-label="Food type"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No restaurants match. Try another word or clear a filter.</p>
+    <section class="links" aria-label="Where this list comes from">
+      <h2>Find more halal places in Shin-Okubo</h2>
+      <a href="https://www.halalfoodinjapan.com/en/restaurant/Tokyo/okubo-takadanobaba/okubo/" target="_blank" rel="noopener noreferrer">Halal Food in Japan – Okubo restaurants</a>
+      <a href="https://www.halalfoodinjapan.com/en/post/8/" target="_blank" rel="noopener noreferrer">Walk around Islamic Street in Shin-Okubo</a>
+      <a href="https://www.gotokyo.org/en/destinations/western-tokyo/okubo/index.html" target="_blank" rel="noopener noreferrer">GO TOKYO – Okubo guide</a>
+    </section>
+  </main>
+
+  <script src="okubo.js"></script>
+</body>
+</html>

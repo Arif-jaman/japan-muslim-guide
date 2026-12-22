@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muslim Graveyards in Japan – Halal Finds in Japan</title>
+  <link rel="stylesheet" href="cemetery.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>Muslim Graveyards in Japan</h1>
+    <p>Cemeteries that accept Islamic earth burial, and projects still being planned.</p>
+    <p class="note">Space is limited and rules differ at each site. Please contact the nearest mosque or Muslim association before you plan a burial. Burial is usually needed within 24 hours.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search name, prefecture, city or organisation" aria-label="Search graveyards">
+    <div class="chip-row" id="statusFilters" aria-label="Status"></div>
+    <div class="chip-row" id="regionFilters" aria-label="Region"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No graveyards match. Try another word or clear a filter.</p>
+    <section class="links" aria-label="Official pages and guides">
+      <h2>Burial help and official pages</h2>
+      <a href="https://islam.or.jp/en/" target="_blank" rel="noopener noreferrer">Japan Islamic Trust – burial assistance</a>
+      <a href="https://www.sapporomasjid.com/services/burial-assistance/" target="_blank" rel="noopener noreferrer">Sapporo Masjid – burial assistance</a>
+      <a href="http://www.mgij.org/" target="_blank" rel="noopener noreferrer">Muslim Graveyard Ibaraki Japan</a>
+      <a href="http://hashimotograveyard.jp/" target="_blank" rel="noopener noreferrer">Hashimoto Muslim Graveyard</a>
+      <a href="https://fooddiversity.today/en/article_73434.html" target="_blank" rel="noopener noreferrer">Food Diversity – how Muslim burial works in Japan</a>
+    </section>
+  </main>
+
+  <script src="cemetery.js"></script>
+</body>
+</html>

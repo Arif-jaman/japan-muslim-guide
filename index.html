@@ -4,9 +4,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <title>Halal Restaurant Japan | Find Halal Food in Japan</title>
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
     <link rel="stylesheet" href="style.css" />
@@ -14,34 +14,23 @@
 
 <body>
 
-    <div id="popup" class="popup">
-        السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ
-    </div>
-
-    <button onclick="showPopup()">Click Me</button>
-
-
-
-
-
     <!-- Header -->
     <header class="header">
         <div style="color: rgb(230, 212, 7); font-size: medium;">السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللّٰهِ وَبَرَكَاتُهُ
         </div>
-        <div class="logo">🌙 Halal <span>Restaurant</span> Japan</div>
+        <div class="logo">🌙 Halal <span>Finds in</span> Japan</div>
         <p class="tagline">The Best Guide to Halal Food in Japan | Find Halal Food in Japan</p>
     </header>
 
     <!-- Navigation -->
     <nav class="nav">
-        <a href="./Home1/Home.html">🏠 Home</a>
-        <a href="./Restaurants/rest.html">🍜 Restaurants</a>
-        <a href="./prayerRoom/pray.html">🕌 Prayer Rooms</a>
-        <a href="./Sushi/sushi.html">🍣 Sushi </a>
-        <a href="./graveyard/grav.html"> 🪦 Muslim Graveyard</a>
-        <a href="./contactUs/cont.html"> 📱Contact us</a>
-        <a href="./Hajj/hajj.html">🕋 Hajj</a>
-        <a href="./Donation/donation.html">💰  Donation</a>
+        <a href="./Halal Shop/Halal Shop/grocery.html"> Halal Shop</a>
+        <!-- <a href="./Restaurants/rest.html">🍜 Restaurants</a> -->
+        <a href="./prayerRoom/tokyo mosqe/mosque.html">🕌 Prayer Rooms</a>
+        <a href="./Sushi/tokyo sushi/sushi.html">🍣 Sushi </a>
+        <a href="./graveyard/graveyard/cemetery.html"> 🪦 Muslim Graveyard</a>
+        <a href="./Hajj/Hajj/hajj.html">🕋 Hajj</a>
+        <a href="./Donation/donation/donate.html">💰 Donation</a>
 
 
 
@@ -50,188 +39,596 @@
     <!-- Hero Section -->
     <section class="hero" id="home">
         <h1>🍽️ Enjoy Halal Food in Japan</h1>
-        <p>Discover halal restaurants, prayer rooms, and sushi bars across Japan including Tokyo, Osaka, and Kyoto</p>
+        <p>Discover halal restaurants, prayer rooms, and sushi bars across Japan</p>
     </section>
 
     <!-- Search -->
-    <div class="search-container">
+    <!-- <div class="search-container">
         <div class="search-box">
             <input type="text" id="place-search" placeholder="Search mosque, halal restaurant, prayer room...">
             <button id="search-btn">🔍 Search</button>
         </div>
-    </div>
+    </div> -->
 
     <!-- Filters -->
-   
+
 
     <!-- Map Section -->
-<section class="map-section" id="map-section">
-    <h2>📍 Halal Map</h2>
-
-    <div class="filters" id="filters">
-        <button class="filter-btn active" data-f="all">All</button>
-        <button class="filter-btn" data-f="mosque">🕌 Mosques</button>
-        <button class="filter-btn" data-f="restaurant">🍽️ Halal Restaurants</button>
-        <button class="filter-btn" data-f="prayer">🙏 Prayer Rooms</button>
-    </div>
-
-    <div class="map-tools">
-        <button id="location-btn">📍 My Location</button>
-        <button id="near-btn">🔎 Search Near Me</button>
-        <select id="radius" aria-label="Distance">
-            <option value="1">1 km</option><option value="3">3 km</option>
-            <option value="5" selected>5 km</option><option value="10">10 km</option>
-        </select>
-    </div>
-
-    <p id="location-status">Tap “My Location” to find places near you. Your location stays in your browser and is never stored.</p>
-
-    <div class="map-wrap">
-        <div id="map"></div>
-        <div id="sheet" hidden>
-            <button id="sheet-close" aria-label="Close">✕</button>
-            <div id="sheet-body"></div>
+    <!-- <section class="map-section" id="map-section">
+        <div class="map-tools">
+            <button id="location-btn">📍 My Location</button>
+            <button id="near-btn">🔎 Search Near Me</button>
+            <select id="radius" aria-label="Distance">
+                <option value="1">1 km</option>
+                <option value="3">3 km</option>
+                <option value="5" selected>5 km</option>
+                <option value="10">10 km</option>
+            </select>
         </div>
+
+        <p id="location-status">Tap “My Location” to find places near you. Your location stays in your browser and is
+            never stored.</p>
+
+        <div class="map-wrap">
+            <div id="map"></div>
+            <div id="sheet" hidden>
+                <button id="sheet-close" aria-label="Close">✕</button>
+                <div id="sheet-body"></div>
+            </div>
+        </div>
+    </section> -->
+
+
+ 
+  <!-- Map Section -->
+  <section class="map-section" id="map-section">
+    <div class="map-tools">
+      <button id="location-btn" type="button">📍 My Location</button>
+      <button id="near-btn" type="button" class="primary">🔎 Search Near Me</button>
+      <select id="radius" aria-label="Distance">
+        <option value="1">1 km</option>
+        <option value="3">3 km</option>
+        <option value="5" selected>5 km</option>
+        <option value="10">10 km</option>
+      </select>
     </div>
-</section>
+ 
+    <p id="location-status">Tap “My Location” to find places near you. Your location stays in your browser and is
+      never stored.</p>
+ 
+    <div class="map-wrap">
+      <div id="map"></div>
+      <div id="sheet" hidden>
+        <button id="sheet-close" type="button" aria-label="Close">✕</button>
+        <div id="sheet-body"></div>
+      </div>
+    </div>
+  </section>
+ 
+
+ 
 
     <!-- Restaurant Cards -->
     <section class="restaurants" id="restaurants">
         <h2>🍜 Popular Halal Restaurants</h2>
         <div class="restaurant-grid">
 
+
             <!-- Restaurant 1 -->
-            <div class="restaurant-card">
 
-                <div class="feature">
+            <a href="./池袋/restaurant.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/shibuya.jpg.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Ikebukuro Halal Restaurant</h3>
+
+                        <div class="location">📍 Ikebukuro, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
 
                 </div>
+            </a>
 
-                <div class="card-content">
-                    <h3>Ikebukuro Halal Restaurant</h3>
-                    <div class="location">📍 Ikebukuro, Tokyo</div>
-                    <div class="tags">
-                        <span class="tag halal">✓ Halal Certified Restaurant</span>
-                        <span class="tag prayer">🕌 Prayer Room</span>
-                    </div>
-                    <div class="features">
-                        <span class="feature"><span class="feature-icon">⭐</span> 4.8</span>
-                        <span class="feature"><span class="feature-icon">🕐</span> 11:00-22:00</span>
-                    </div>
-                    <div class="card-buttons">
-                        <a href="https://maps.google.com" target="_blank" class="btn btn-primary">📍 View Map</a>
-                        <a href="./池袋/restaurant.html" class="btn btn-secondary">🔗 Website</a>
-                    </div>
-                </div>
-            </div>
+
+
 
             <!-- Restaurant 2 -->
-            <div class="restaurant-card">
-                <div class="card-image">🍣</div>
-                <div class="card-content">
-                    <h3>Halal Sushi Tokyo</h3>
-                    <div class="location">📍 Shinjuku, Tokyo</div>
-                    <div class="tags">
-                        <span class="tag halal">✓ Halal Certified</span>
-                        <span class="tag">🍣 Sushi Bar</span>
+
+            <a href="./all Resturant/sinjuku/index.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/sinjuku.jpg.jpg');">
                     </div>
-                    <div class="features">
-                        <span class="feature"><span class="feature-icon">⭐</span> 4.9</span>
-                        <span class="feature"><span class="feature-icon">💴</span> ¥2000-5000</span>
-                        <span class="feature"><span class="feature-icon">🕐</span> 12:00-21:00</span>
+
+                    <div class="card-content">
+                        <h3>Shinjuku Halal Restaurant</h3>
+
+                        <div class="location">📍 Shinjuku, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
                     </div>
-                    <div class="card-buttons">
-                        <a href="https://maps.google.com" target="_blank" class="btn btn-primary">📍 View Map</a>
-                        <a href="./池袋/html/restaurant.html">🔗 Website</a>
-                    </div>
+
                 </div>
-            </div>
+            </a>
 
             <!-- Restaurant 3 -->
-            <div class="restaurant-card">
-                <div class="card-image">🥙</div>
-                <div class="card-content">
-                    <h3>Istanbul Kitchen Osaka</h3>
-                    <div class="location">📍 Namba, Osaka</div>
-                    <div class="tags">
-                        <span class="tag halal">✓ Halal Certified</span>
-                        <span class="tag prayer">🕌 Prayer Room</span>
-                    </div>
-                    <div class="features">
-                        <span class="feature"><span class="feature-icon">⭐</span> 4.7</span>
-                        <span class="feature"><span class="feature-icon">💴</span> ¥1000-2500</span>
-                        <span class="feature"><span class="feature-icon">🕐</span> 11:30-23:00</span>
-                    </div>
-                    <div class="card-buttons">
-                        <a href="https://maps.google.com" target="_blank" class="btn btn-primary">📍 View Map</a>
-                        <a href="#" class="btn btn-secondary">🔗 Website</a>
-                    </div>
-                </div>
-            </div>
 
+            <a href="./all Resturant/akihabara/index.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/akihabara.jpg.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Akihabara Halal Restaurant</h3>
+
+                        <div class="location">📍 Akihabara, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> 
+            
             <!-- Restaurant 4 -->
-            <div class="restaurant-card">
-                <div class="card-image">🍜</div>
-                <div class="card-content">
-                    <h3>Naritaya Halal Ramen</h3>
-                    <div class="location">📍 Narita, Chiba</div>
-                    <div class="tags">
-                        <span class="tag halal">✓ Halal Certified</span>
-                    </div>
-                    <div class="features">
-                        <span class="feature"><span class="feature-icon">⭐</span> 4.6</span>
-                        <span class="feature"><span class="feature-icon">💴</span> ¥900-1200</span>
-                        <span class="feature"><span class="feature-icon">🕐</span> 10:00-20:00</span>
-                    </div>
-                    <div class="card-buttons">
-                        <a href="https://maps.google.com" target="_blank" class="btn btn-primary">📍 View Map</a>
-                        <a href="#" class="btn btn-secondary">🔗 Website</a>
-                    </div>
-                </div>
-            </div>
 
-            <!-- Restaurant 5 -->
-            <div class="restaurant-card">
-                <div class="card-image">🍖</div>
-                <div class="card-content">
-                    <h3>Gyumon Halal Yakiniku</h3>
-                    <div class="location">📍 Ikebukuro, Tokyo</div>
-                    <div class="tags">
-                        <span class="tag halal">✓ Halal Certified</span>
-                        <span class="tag prayer">🕌 Prayer Room</span>
-                    </div>
-                    <div class="features">
-                        <span class="feature"><span class="feature-icon">⭐</span> 4.8</span>
-                        <span class="feature"><span class="feature-icon">💴</span> ¥3000-6000</span>
-                        <span class="feature"><span class="feature-icon">🕐</span> 17:00-23:00</span>
-                    </div>
-                    <div class="card-buttons">
-                        <a href="https://maps.google.com" target="_blank" class="btn btn-primary">📍 View Map</a>
-                        <a href="#" class="btn btn-secondary">🔗 Website</a>
-                    </div>
-                </div>
-            </div>
+            <a href="./all Resturant/asakusa/index.html" class="restaurant-card-link">
 
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/asakusa.jpg.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Asakusa Halal Restaurant</h3>
+
+                        <div class="location">📍 Asakusa, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> <!-- Restaurant 5 -->
+
+            <a href="./all Resturant/Ginza/index.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/ginza.jpg.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Ginza Halal Restaurant</h3>
+
+                        <div class="location">📍 Ginza, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+            
             <!-- Restaurant 6 -->
-            <div class="restaurant-card">
-                <div class="card-image">🍱</div>
-                <div class="card-content">
-                    <h3>Honke Owariya Kyoto</h3>
-                    <div class="location">📍 Gion, Kyoto</div>
-                    <div class="tags">
-                        <span class="tag halal">✓ Halal Menu Available</span>
+
+            <a href="./all Resturant/shibuya/index.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/shibuya.jpg.jpg');">
                     </div>
-                    <div class="features">
-                        <span class="feature"><span class="feature-icon">⭐</span> 4.5</span>
-                        <span class="feature"><span class="feature-icon">💴</span> ¥1500-3000</span>
-                        <span class="feature"><span class="feature-icon">🕐</span> 11:00-20:00</span>
+
+                    <div class="card-content">
+                        <h3>Shibuya Halal Restaurant</h3>
+
+                        <div class="location">📍 Shibuya, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
                     </div>
-                    <div class="card-buttons">
-                        <a href="https://maps.google.com" target="_blank" class="btn btn-primary">📍 View Map</a>
-                        <a href="#" class="btn btn-secondary">🔗 Website</a>
-                    </div>
+
                 </div>
-            </div>
+            </a> <!-- Restaurant 7 -->
+            <a href="./all Resturant/ueno ukachi machi/index.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Ueno\ Okachimachi.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Ueno Okachimachi Halal Restaurant</h3>
+
+                        <div class="location">📍 Ueno Okachimachi , Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> <!-- Restaurant 8 -->
+            <a href="./all Resturant/Tokyo station/index.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Tokyo\ Station.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Tokyo Station Halal Restaurant</h3>
+
+                        <div class="location">📍 Tokyo Station, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> <!-- Restaurant 9 -->
+            <a href="./all Resturant/Roppongi/index.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Roppongi.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Roppongi Halal Restaurant</h3>
+
+                        <div class="location">📍 Roppongi, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> <!-- Restaurant 10 -->
+            <a href="./all Resturant/Odaiba/index.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Odaiba.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Odaiba Halal Restaurant</h3>
+
+                        <div class="location">📍 Odaiba, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> <!-- Restaurant 11 -->
+            <a href="./池袋/restaurant.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Harajuku.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Harajuku Halal Restaurant</h3>
+
+                        <div class="location">📍 Harajuku, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> <!-- Restaurant 12 -->
+            <a href="./池袋/restaurant.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Takadanobaba.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Takadanobaba Halal Restaurant</h3>
+
+                        <div class="location">📍 Takadanobaba, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> <!-- Restaurant 13 -->
+            <a href="./池袋/restaurant.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Shinagawa.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Shinagawa Halal Restaurant</h3>
+
+                        <div class="location">📍 Shinagawa, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+             <!-- Restaurant 14 -->
+              
+            <a href="./池袋/restaurant.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Kita-Senju.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Kita-Senju Halal Restaurant</h3>
+
+                        <div class="location">📍 Kita-Senju, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> <!-- Restaurant 15 -->
+            <a href="./池袋/restaurant.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Machida.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Machida Halal Restaurant</h3>
+
+                        <div class="location">📍 Machida, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+
+             <!-- Restaurant 16 -->
+
+            <a href="./all Resturant/Oomiya/index.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/oomiya.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Oomiya Halal Restaurant</h3>
+
+                        <div class="location">📍 Oomiya, Saitama</div>
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a> <!-- Restaurant 15 -->
+            <a href="./池袋/restaurant.html" class="restaurant-card-link">
+
+                <div class="restaurant-card">
+
+                    <div class="card-image" style="background-image: url('./pictuers/Machida.jpg');">
+                    </div>
+
+                    <div class="card-content">
+                        <h3>Machida Halal Restaurant</h3>
+
+                        <div class="location">📍 Machida, Tokyo</div>
+
+
+
+                        <div class="features">
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                            <span class="feature">
+                                <span class="feature-icon"></span>
+                            </span>
+                        </div>
+                    </div>
+
+                </div>
+            </a>
+
+
 
         </div>
     </section>
@@ -298,8 +695,6 @@
 
     <!-- Leaflet Map Script -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-    <script src="https://unpkg.com/@maplibre/maplibre-gl-leaflet@0.0.22/leaflet-maplibre-gl.js"></script>
     <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
     <script src="script.js"></script>
 

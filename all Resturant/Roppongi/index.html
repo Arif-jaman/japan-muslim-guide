@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokyo Halal Restaurant Directory – Roppongi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>Roppongi Halal &amp; Muslim-Friendly Restaurants</h1>
+    <p>Roppongi, Nishi-Azabu, Motoazabu, Akasaka and Azabu. Tap a card to open the website or map.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search restaurant name" aria-label="Search restaurant name">
+    <div class="chip-row" id="statusFilters" aria-label="Halal status"></div>
+    <div class="chip-row" id="foodFilters" aria-label="Food type"></div>
+    <div class="chip-row" id="areaFilters" aria-label="Location"></div>
+    <div class="chip-row" id="alcoholFilter" aria-label="Alcohol"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <section class="warn" aria-label="Important halal warning">
+    <p><b>Important:</b> An Indian, Arabic or Chinese restaurant is <b>not</b> automatically halal. Online directories often disagree, so a "listed" status is not a guarantee.</p>
+    <p>Call or ask in the shop about the meat source, the slaughter method, alcohol, and shared utensils before you order.</p>
+  </section>
+
+  <section class="note" aria-label="Halal status guide">
+    <p><b>What the badges mean:</b></p>
+    <p><b>Certified Halal</b>: certification information found. <b>Halal Stated by Shop</b>: the shop or owner says halal, no certificate seen. <b>Halal Options</b>: some halal food or a halal menu, not everything. <b>Status to Verify</b>: sources disagree or only customer reports exist. <b>Serves alcohol</b>: the listing mentions alcohol on the premises.</p>
+  </section>
+
+  <section class="phrases" aria-label="Phrases to show at the shop">
+    <h2>Show these at the shop</h2>
+    <div class="phrase">
+      <div><p class="jp" lang="ja">お肉は全てハラール認証済みですか？</p><p class="sub">Is all the meat halal-certified? · সব মাংস কি হালাল সার্টিফায়েড?</p></div>
+      <button class="copy-btn" type="button" data-copy="お肉は全てハラール認証済みですか？">Copy</button>
+    </div>
+    <div class="phrase">
+      <div><p class="jp" lang="ja">料理にアルコールや豚由来の材料は使っていますか？</p><p class="sub">Do you use alcohol or pork-derived ingredients? · রান্নায় অ্যালকোহল বা শূকরের উপাদান ব্যবহার করেন?</p></div>
+      <button class="copy-btn" type="button" data-copy="料理にアルコールや豚由来の材料は使っていますか？">Copy</button>
+    </div>
+    <div class="phrase">
+      <div><p class="jp" lang="ja">ハラール用の調理器具は別にありますか？</p><p class="sub">Separate cooking utensils for halal food? · হালালের জন্য আলাদা রান্নার সরঞ্জাম আছে?</p></div>
+      <button class="copy-btn" type="button" data-copy="ハラール用の調理器具は別にありますか？">Copy</button>
+    </div>
+    <div class="phrase">
+      <div><p class="jp" lang="ja">鶏肉や牛肉はイスラム法に則って屠畜されていますか？</p><p class="sub">Is the chicken or beef slaughtered by Islamic rules? · জবাই কি ইসলামিক নিয়মে?</p></div>
+      <button class="copy-btn" type="button" data-copy="鶏肉や牛肉はイスラム法に則って屠畜されていますか？">Copy</button>
+    </div>
+    <div class="phrase">
+      <div><p class="jp" lang="ja">メニューは全部ハラールですか？</p><p class="sub">Is the entire menu halal? · পুরো মেনু কি হালাল?</p></div>
+      <button class="copy-btn" type="button" data-copy="メニューは全部ハラールですか？">Copy</button>
+    </div>
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No restaurants match. Try clearing a filter.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

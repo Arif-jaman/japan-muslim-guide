@@ -1,0 +1,34 @@
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f6f5;color:#1d2a26}
+.page-head{padding:32px 20px 8px;max-width:1200px;margin:0 auto}
+.page-head h1{margin:0 0 6px;font-size:clamp(1.5rem,4vw,2.2rem)}
+.page-head p{margin:0;color:#52625c}
+
+.controls{max-width:1200px;margin:0 auto;padding:16px 20px;display:grid;gap:10px}
+#search{width:100%;padding:12px 14px;border:1px solid #c9d3ce;border-radius:10px;font-size:1rem;background:#fff}
+.chip-row{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid #c9d3ce;background:#fff;color:#1d2a26;padding:7px 14px;border-radius:999px;font-size:.9rem;cursor:pointer}
+.chip:hover{border-color:#0f7a55}
+.chip.active{background:#0f7a55;border-color:#0f7a55;color:#fff}
+.chip:focus-visible,#search:focus-visible,.card:focus-visible{outline:3px solid #f2a900;outline-offset:2px}
+.count{margin:0;color:#52625c;font-size:.9rem}
+
+.grid{max-width:1200px;margin:0 auto;padding:8px 20px 48px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{display:flex;flex-direction:column;background:#98f680;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;box-shadow:0 4px 14px rgba(20,40,30,.08);transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(20,40,30,.16)}
+.card-img{display:block;width:100%;height:220px;object-fit:cover;background:#dfe7e3}
+.placeholder{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;height:220px;background:linear-gradient(135deg,#dfe9e4,#c8d8d0);color:#5a6e65;font-size:.9rem;text-align:center;padding:12px}
+.placeholder b{font-size:2rem}
+.card-body{padding:16px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h2{margin:0;font-size:1.1rem;line-height:1.3}
+.meta{margin:0;color:#52625c;font-size:.92rem}
+.badge{align-self:flex-start;margin-top:auto;padding:5px 12px;border-radius:999px;font-size:.82rem;font-weight:600}
+.b-certified{background:#d9f3e6;color:#0b6b46}
+.b-verify{background:#fff1cc;color:#8a5a00}
+.b-friendly{background:#dcebff;color:#1c4e9a}
+.b-options{background:#ece3fa;color:#5b3a99}
+.empty{text-align:center;color:#52625c;padding:40px 20px}
+
+@media (max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.grid{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}

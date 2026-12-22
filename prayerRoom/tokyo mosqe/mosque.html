@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokyo Mosques &amp; Prayer Rooms – Halal Finds in Japan</title>
+  <link rel="stylesheet" href="mosque.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>Tokyo Mosques &amp; Prayer Rooms</h1>
+    <p>Tap a card to open the place in Google Maps or its website.</p>
+    <p class="note">Some prayer rooms are only for visitors of a hotel, mall, station or hospital. Please check the entry rules and opening hours before you go.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search name, area or ward" aria-label="Search mosques and prayer rooms">
+    <div class="chip-row" id="typeFilters" aria-label="Type"></div>
+    <div class="chip-row" id="wardFilters" aria-label="Ward"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No places match. Try another word or clear a filter.</p>
+    <section class="links" aria-label="More maps and lists">
+      <h2>Search all places on a map</h2>
+      <a href="https://www.pray.tokyo/areas/tokyo" target="_blank" rel="noopener noreferrer">Pray.tokyo – Tokyo prayer places</a>
+      <a href="https://www.halalfoodinjapan.com/en/mosque/Tokyo/" target="_blank" rel="noopener noreferrer">Halal Food in Japan – Tokyo mosques</a>
+      <a href="https://yumaki5555.github.io/mosque-map/pref-tokyo.html" target="_blank" rel="noopener noreferrer">Tokyo Mosque Map</a>
+    </section>
+  </main>
+
+  <script src="mosque.js"></script>
+</body>
+</html>
