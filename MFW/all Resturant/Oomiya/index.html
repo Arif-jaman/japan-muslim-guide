@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokyo Halal Restaurant Directory – Omiya, Saitama</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>Omiya (大宮) Halal &amp; Muslim-Friendly Food</h1>
+    <p>Tap a card to open the restaurant's website or map location.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search restaurant name" aria-label="Search restaurant name">
+    <div class="chip-row" id="statusFilters" aria-label="Halal status"></div>
+    <div class="chip-row" id="foodFilters" aria-label="Food type"></div>
+    <div class="chip-row" id="areaFilters" aria-label="Location"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <section class="warn" aria-label="Important halal warning">
+    <p><b>Important:</b> A Nepali or Indian restaurant is <b>not</b> automatically halal. A Muslim owner or staff, or a chicken curry on the menu, is not proof either.</p>
+    <p>Always confirm the meat source, the slaughter method and the cooking ingredients (alcohol, meat stock, shared utensils) before you order.</p>
+  </section>
+
+  <section class="note" aria-label="Halal status guide">
+    <p><b>What the badges mean:</b></p>
+    <p><b>Certified Halal</b>: certification information found. <b>Halal Stated by Shop</b>: the shop says HALAL, no certificate seen. <b>Halal Options</b>: halal meat or a halal menu exists, but not everything is halal. <b>Status to Verify</b>: halal status is not confirmed, so do not assume it is halal.</p>
+  </section>
+
+  <section class="phrases" aria-label="Japanese phrases to show at the shop">
+    <h2>Show these at the shop</h2>
+    <div class="phrase">
+      <div><p class="jp" lang="ja">お肉はハラールですか？</p><p class="sub">Onīku wa hararu desu ka? ·</p></div>
+      <button class="copy-btn" type="button" data-copy="お肉はハラールですか？">Copy</button>
+    </div>
+    <!-- <div class="phrase">
+      <div><p class="jp" lang="ja">チキンとマトンはハラール認証を受けていますか？</p><p class="sub">চিকেন ও মাটন কি হালাল সার্টিফায়েড?</p></div>
+      <button class="copy-btn" type="button" data-copy="チキンとマトンはハラール認証を受けていますか？">Copy</button>
+    </div> -->
+    <div class="phrase">
+      <div><p class="jp" lang="ja">料理にアルコールや豚肉由来の材料は使っていますか？</p><p class="sub">Do you use alcohol or any ingredients made from pork in your cooking?</p></div>
+      <button class="copy-btn" type="button" data-copy="料理にアルコールや豚肉由来の材料は使っていますか？">Copy</button>
+    </div>
+    <!-- <div class="phrase">
+      <div><p class="jp" lang="ja">メニューは全部ハラールですか？</p><p class="sub">সব মেনু কি হালাল?</p></div>
+      <button class="copy-btn" type="button" data-copy="メニューは全部ハラールですか？">Copy</button>
+    </div>
+    <div class="phrase">
+      <div><p class="jp" lang="ja">ハラール専用の調理器具を使っていますか？</p><p class="sub">হালালের জন্য আলাদা রান্নার সরঞ্জাম ব্যবহার করেন?</p></div>
+      <button class="copy-btn" type="button" data-copy="ハラール専用の調理器具を使っていますか？">Copy</button>
+    </div> -->
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No restaurants match. Try clearing a filter.</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

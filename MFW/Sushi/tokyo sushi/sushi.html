@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokyo Halal Sushi Bars – Halal Finds in Japan</title>
+  <link rel="stylesheet" href="sushi.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>Tokyo Halal Sushi Bars</h1>
+    <p>Tap a card to open the sushi bar in Google Maps or its website.</p>
+    <p class="note">Halal-friendly is not the same as halal-certified. Please ask the staff about halal status, rice vinegar, soy sauce and alcohol before you order.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search name, area or status" aria-label="Search sushi bars">
+    <div class="chip-row" id="statusFilters" aria-label="Halal status"></div>
+    <div class="chip-row" id="areaFilters" aria-label="Area"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No sushi bars match. Try another word or clear a filter.</p>
+    <section class="links" aria-label="Where this list comes from">
+      <h2>Sources and more halal sushi guides</h2>
+      <a href="https://www.halalfoodinjapan.com/en/post/243/" target="_blank" rel="noopener noreferrer">Halal Food in Japan – Fujiyama Akihabara Honten</a>
+      <a href="https://www.byfood.com/tokyo-halal-sushi-restaurants" target="_blank" rel="noopener noreferrer">byFood – Tokyo halal sushi restaurants</a>
+      <a href="https://tokyobyfood.com/halal-sushi-in-tokyo/" target="_blank" rel="noopener noreferrer">Tokyo by Food – Halal sushi in Tokyo</a>
+    </section>
+  </main>
+
+  <script src="sushi.js"></script>
+</body>
+</html>

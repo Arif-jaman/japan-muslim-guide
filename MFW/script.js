@@ -1,5 +1,5 @@
 // Halal Restaurant Japan – map script
-// Leaflet + MapLibre (OpenFreeMap base map) + Overpass API. No API key needed.
+// Leaflet + OpenStreetMap tiles + Overpass API. No API key needed.
 // Your location stays in the browser; it is never stored or sent to our servers.
 
 window.addEventListener('error', e => {
@@ -7,17 +7,13 @@ window.addEventListener('error', e => {
     if (el) { el.textContent = 'Script error: ' + e.message + ' (press F12 and check Console)'; el.className = 'err'; }
 });
 
-const map = L.map('map').setView([35.6762, 139.6503], 12);
+const map = L.map('map', { maxZoom: 19 }).setView([35.6762, 139.6503], 12);
 
-// Base map: OpenFreeMap (free, no key). Does not use tile.openstreetmap.org.
-if (typeof L.maplibreGL === 'function') {
-    L.maplibreGL({
-        style: 'https://tiles.openfreemap.org/styles/liberty',
-        attribution: '<a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © <a href="https://openmaptiles.org/" target="_blank" rel="noopener">OpenMapTiles</a> Data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
-    }).addTo(map);
-} else {
-    console.error('maplibre-gl-leaflet is not loaded. Check the <script> tags in index.html.');
-}
+// Use the official tile endpoint. Keep the browser's normal caching and Referer behavior.
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(map);
 
 // ---------- Categories ----------
 const CAT = {
@@ -45,11 +41,17 @@ const listed = [
 // ---------- State ----------
 let places = [...listed], me = null, filter = 'all', query = '', radiusKm = 5;
 let userMarker = null, accuracyCircle = null, watchId = null, centered = false;
+let pendingSearch = false, searching = false, lastRendered = null;
 const cache = new Map();
-const cluster = (L.markerClusterGroup ? L.markerClusterGroup({ chunkedLoading: true }) : L.layerGroup()).addTo(map);
+const cluster = (L.markerClusterGroup ? L.markerClusterGroup({ chunkedLoading: true, maxZoom: 18 }) : L.layerGroup()).addTo(map);
 if (!L.markerClusterGroup) console.warn('markercluster failed to load; markers will not be clustered.');
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+if (location.protocol === 'file:') {
+    // set after DOM is ready (script is at end of body)
+    setTimeout(() => setStatus('You opened this page as a file. Map tiles and location need a local server: run "python -m http.server" and open http://localhost:8000', true), 0);
+}
 
 function setStatus(text, isErr) {
     const el = $('location-status');
@@ -79,17 +81,20 @@ function onPos(pos) {
     const { latitude: lat, longitude: lng, accuracy } = pos.coords;
     if (!isFinite(lat) || !isFinite(lng)) return setStatus('Invalid location data received.', true);
     me = { lat, lng };
+    const safeAccuracy = Number.isFinite(accuracy) && accuracy >= 0 ? accuracy : 0;
     if (!userMarker) {
         userMarker = L.marker([lat, lng], { icon: userIcon, zIndexOffset: 1000 }).addTo(map);
-        accuracyCircle = L.circle([lat, lng], { radius: accuracy, color: '#1d9bf0', weight: 1, fillOpacity: 0.1, interactive: false }).addTo(map);
+        accuracyCircle = L.circle([lat, lng], { radius: safeAccuracy, color: '#1d9bf0', weight: 1, fillOpacity: 0.1, interactive: false }).addTo(map);
     } else {
         glide(userMarker, [lat, lng]);
-        accuracyCircle.setLatLng([lat, lng]).setRadius(accuracy);
+        accuracyCircle.setLatLng([lat, lng]).setRadius(safeAccuracy);
     }
-    userMarker.bindPopup(`<b>📍 My Location</b><br>${lat.toFixed(5)}, ${lng.toFixed(5)}<br>Accuracy: ${Math.round(accuracy)} m`);
-    setStatus(`📍 ${lat.toFixed(5)}, ${lng.toFixed(5)} (accuracy ±${Math.round(accuracy)} m)`);
+    userMarker.bindPopup(`<b>📍 My Location</b><br>${lat.toFixed(5)}, ${lng.toFixed(5)}<br>Accuracy: ${Math.round(safeAccuracy)} m`);
+    setStatus(`📍 ${lat.toFixed(5)}, ${lng.toFixed(5)} (accuracy ±${Math.round(safeAccuracy)} m)`);
     if (!centered) { centered = true; map.setView([lat, lng], 15); }
-    render();
+    if (pendingSearch) { pendingSearch = false; return searchNearby(); }
+    // GPS fires often: only rebuild the markers when you moved more than ~25 m
+    if (!lastRendered || dist(lastRendered.lat, lastRendered.lng, lat, lng) > 25) { lastRendered = { lat, lng }; render(); }
 }
 function onGeoError(err) {
     const msg = {
@@ -112,8 +117,9 @@ function glide(marker, to) { // smooth movement
 // ---------- Nearby search (Overpass) ----------
 const ENDPOINTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 async function searchNearby() {
-    if (!me) { startTracking(); return setStatus('Share your location first, then tap Search Near Me.', true); }
+    if (!me) { pendingSearch = true; return startTracking(); } // searches automatically once location arrives
     if (!navigator.onLine) return setStatus('No internet connection.', true);
+    if (searching) return;
     // Rounded to ~1 km so your exact position is never sent
     const la = (Math.round(me.lat * 100) / 100).toFixed(2), lo = (Math.round(me.lng * 100) / 100).toFixed(2);
     const key = `${la},${lo},${radiusKm}`, hit = cache.get(key);
@@ -128,12 +134,20 @@ async function searchNearby() {
         nwr["room"="prayer"]${a};
     );out center tags 400;`;
     let json = null;
+    searching = true;
     for (const url of ENDPOINTS) {
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
         try {
-            const res = await fetch(url, { method: 'POST', body: 'data=' + encodeURIComponent(ql) });
+            const res = await fetch(url, {
+                method: 'POST', signal: ctl.signal,
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: 'data=' + encodeURIComponent(ql)
+            });
             if (res.ok) { json = await res.json(); break; }
         } catch (e) { /* try next server */ }
+        finally { clearTimeout(timer); }
     }
+    searching = false;
     if (!json) return setStatus('The place search service is busy or unavailable. Please try again shortly.', true);
     places = (json.elements || []).map(parse).filter(Boolean);
     cache.set(key, { t: Date.now(), d: places });
@@ -212,23 +226,24 @@ function showSheet(p) {
 
 // ---------- Events ----------
 const debounce = (fn, ms) => { let h; return (...a) => { clearTimeout(h); h = setTimeout(() => fn(...a), ms); }; };
-$('location-btn').onclick = () => {
+if ($('location-btn')) $('location-btn').onclick = () => {
     if (me) map.flyTo([me.lat, me.lng], 16); else startTracking();
 };
-$('near-btn').onclick = searchNearby;
-$('radius').onchange = e => { radiusKm = +e.target.value; me ? searchNearby() : render(); };
-$('filters').onclick = e => {
+if ($('near-btn')) $('near-btn').onclick = searchNearby;
+if ($('radius')) $('radius').onchange = e => { radiusKm = Number(e.target.value) || 5; me ? searchNearby() : render(); };
+if ($('filters')) $('filters').onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     filter = b.dataset.f;
     document.querySelectorAll('#filters .filter-btn').forEach(x => x.classList.toggle('active', x === b));
     render();
 };
-$('place-search').oninput = debounce(e => { query = e.target.value; render(); }, 250);
-$('search-btn').onclick = () => { query = $('place-search').value; render(); };
-$('sheet-close').onclick = () => $('sheet').hidden = true;
-map.on('click', () => $('sheet').hidden = true);
+if ($('place-search')) $('place-search').oninput = debounce(e => { query = e.target.value; render(); }, 250);
+if ($('search-btn') && $('place-search')) $('search-btn').onclick = () => { query = $('place-search').value; render(); };
+if ($('sheet-close')) $('sheet-close').onclick = () => $('sheet').hidden = true;
+map.on('click', () => { if ($('sheet')) $('sheet').hidden = true; });
 window.addEventListener('offline', () => setStatus('No internet connection.', true));
 
+window.addEventListener('load', () => map.invalidateSize());
 render();
 
 // ---------- Welcome popup (kept from original) ----------

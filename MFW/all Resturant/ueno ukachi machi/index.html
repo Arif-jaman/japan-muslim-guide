@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokyo Halal Restaurant Directory – Ueno &amp; Okachimachi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>Ueno &amp; Okachimachi Halal Restaurants</h1>
+    <p>Tap a card to open the restaurant's website or map location.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search restaurant name" aria-label="Search restaurant name">
+    <div class="chip-row" id="statusFilters" aria-label="Halal status"></div>
+    <div class="chip-row" id="foodFilters" aria-label="Food type"></div>
+    <div class="chip-row" id="areaFilters" aria-label="Location"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No restaurants match. Try clearing a filter.</p>
+  </main>
+  
+
+  <script src="script.js"></script>
+</body>
+</html>

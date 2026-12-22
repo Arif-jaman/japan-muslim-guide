@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tokyo Halal Grocery &amp; Meat Shops – Halal Finds in Japan</title>
+  <link rel="stylesheet" href="grocery.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>Tokyo Halal Grocery &amp; Meat Shops</h1>
+    <p>Tap a card to open the shop's website or map location.</p>
+    <p class="note">Being listed here does not mean a shop is halal-certified. Please confirm halal status and stock with the shop.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search shop, area, product or category" aria-label="Search shops">
+    <div class="chip-row" id="catFilters" aria-label="Shop category"></div>
+    <div class="chip-row" id="areaFilters" aria-label="Area"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No shops match. Try another word or clear a filter.</p>
+  </main>
+
+  <script src="grocery.js"></script>
+</body>
+</html>
