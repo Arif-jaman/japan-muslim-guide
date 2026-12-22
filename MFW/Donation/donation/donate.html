@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Donate to Muslim Communities in Japan – Halal Finds in Japan</title>
+  <link rel="stylesheet" href="donate.css">
+</head>
+<body>
+  <header class="page-head">
+    <h1>Donate to Muslim Communities in Japan</h1>
+    <p>Mosques, schools, cemetery projects and charities that take donations for Muslims in Japan.</p>
+    <p class="note">This is a list of public donation pages, not an endorsement. Give only through the organisation's official page, check the name on the payment screen, and never send money to a number or account sent by a stranger. Ask a scholar if a gift counts as zakat.</p>
+  </header>
+
+  <section class="controls" aria-label="Search and filters">
+    <input id="search" type="search" placeholder="Search name, city or cause" aria-label="Search donation pages">
+    <div class="chip-row" id="statusFilters" aria-label="Status"></div>
+    <div class="chip-row" id="causeFilters" aria-label="Cause"></div>
+    <p id="count" class="count" aria-live="polite"></p>
+  </section>
+
+  <main>
+    <div id="grid" class="grid"></div>
+    <p id="empty" class="empty" hidden>No donation pages match. Try another word or clear a filter.</p>
+    <section class="links" aria-label="Related lists">
+      <h2>Related lists on this site</h2>
+      <a href="mosque.html">Mosques &amp; Prayer Rooms in Tokyo</a>
+      <a href="cemetery.html">Muslim Graveyards in Japan</a>
+    </section>
+  </main>
+
+  <script src="donate.js"></script>
+</body>
+</html>
